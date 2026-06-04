@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Okita Catering - Cita Rasa Premium</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-serif { font-family: 'Merriweather', serif; }
+        
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F5EFE6; }
+        ::-webkit-scrollbar-thumb { background: #B08C69; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #5C4033; }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+
+        /* Efek kilau cahaya (shimmer) khusus untuk galeri */
+        .shimmer { position: relative; overflow: hidden; }
+        .shimmer::after {
+            position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+            transform: translateX(-100%);
+            background-image: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.2) 20%, rgba(255,255,255,0.4) 60%, rgba(255,255,255,0) 100%);
+            animation: shimmer 2.5s infinite; content: '';
+        }
+        @keyframes shimmer { 100% { transform: translateX(100%); } }
+    </style>
+</head>
+<body class="bg-[#F5EFE6] text-[#3E2723] antialiased min-h-screen flex flex-col selection:bg-[#B08C69] selection:text-white">
+
+    <header id="main-header" class="sticky top-0 z-40 bg-transparent transition-all duration-500 py-4">
+        <div class="max-w-6xl mx-auto px-6 flex justify-between items-center">
+            <a href="#home" class="flex items-center space-x-3 group">
+                <div class="w-10 h-10 bg-white/80 rounded-xl flex items-center justify-center shadow-xs border border-[#E8DFD8] transition-transform group-hover:rotate-6 duration-300 overflow-hidden p-1">
+                    <img src="logo oc.png" alt="Logo" class="w-full h-full object-contain">
+                </div>
+                <span class="font-serif font-bold text-lg sm:text-xl text-[#3E2723] tracking-wide bg-linear-to-r from-[#3E2723] to-[#B08C69] bg-clip-text text-transparent uppercase">Okita Catering</span>
+            </a>
+            
+            <nav aria-label="Navigasi Utama" class="hidden md:block bg-white/60 backdrop-blur-md px-6 py-2 rounded-full border border-white/40 shadow-xs">
+                <ul class="flex space-x-8 font-medium text-xs tracking-wider">
+                    <li><a href="#home" class="nav-link text-[#3E2723] hover:text-[#B08C69] transition-colors relative py-1 block">BERANDA</a></li>
+                    <li><a href="#menu" class="nav-link text-[#3E2723] hover:text-[#B08C69] transition-colors relative py-1 block">MENU</a></li>
+                    <li><a href="#galery" class="nav-link text-[#3E2723] hover:text-[#B08C69] transition-colors relative py-1 block">GALERI</a></li>
+                    <li><a href="#contact-section" class="nav-link text-[#3E2723] hover:text-[#B08C69] transition-colors relative py-1 block">KONTAK</a></li>
+                </ul>
+            </nav>
+
+            <button id="menu-toggle" class="md:hidden w-9 h-9 bg-white/80 backdrop-blur-md text-[#3E2723] rounded-xl flex items-center justify-center shadow-xs border border-white/40 cursor-pointer transition-transform active:scale-95" aria-label="Buka Menu">
+                <i class="fa-solid fa-bars text-base transition-transform duration-300" id="menu-icon"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="max-height-0 overflow-hidden md:hidden transition-all duration-500 ease-in-out bg-[#F5EFE6]/95 backdrop-blur-lg border-b border-[#B08C69]/20 absolute w-full left-0 px-6 shadow-xl">
+            <ul class="py-4 space-y-3 font-medium text-xs tracking-wider">
+                <li><a href="#home" class="block py-2.5 px-3 rounded-xl hover:bg-white/50 text-[#3E2723] hover:text-[#B08C69] transition-all">BERANDA</a></li>
+                <li><a href="#menu" class="block py-2.5 px-3 rounded-xl hover:bg-white/50 text-[#3E2723] hover:text-[#B08C69] transition-all">MENU</a></li>
+                <li><a href="#galery" class="block py-2.5 px-3 rounded-xl hover:bg-white/50 text-[#3E2723] hover:text-[#B08C69] transition-all">GALERI</a></li>
+                <li><a href="#contact-section" class="block py-2.5 px-3 rounded-xl hover:bg-white/50 text-[#3E2723] hover:text-[#B08C69] transition-all">KONTAK</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 flex-grow w-full py-4 space-y-24">
+        
+        <section id="home" class="relative overflow-hidden rounded-3xl bg-[#3E2723] text-white min-h-[480px] flex flex-col justify-center items-center text-center p-6 sm:p-16 shadow-2xl border border-white/5 group">
+            <div class="absolute inset-0 bg-cover bg-center opacity-30 scale-100 group-hover:scale-105 transition-transform duration-10000" style="background-image: url('3.jpg');"></div>
+            <div class="absolute inset-0 bg-linear-to-b from-black/20 via-transparent to-[#3E2723]/95"></div>
+            
+            <div class="absolute top-10 left-10 text-white/5 text-6xl animate-float"><i class="fa-solid fa-utensils"></i></div>
+            <div class="absolute bottom-12 right-12 text-white/5 text-7xl animate-float" style="animation-delay: 2s;"><i class="fa-solid fa-plate-wheat"></i></div>
+
+            <div class="relative z-10 max-w-2xl space-y-6">
+                <span class="inline-flex items-center space-x-2 text-[10px] font-bold tracking-widest uppercase bg-white/10 backdrop-blur-md px-4 py-1.5 rounded-full text-[#F5EFE6] border border-white/10 shadow-inner">
+                    <i class="fa-solid fa-star text-amber-400 animate-pulse"></i>
+                    <span>Catering Pilihan Keluarga & Acara</span>
+                </span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-bold text-white leading-tight">
+                    Selamat Datang!<br>
+                    <span class="bg-linear-to-r from-[#F5EFE6] via-white to-[#B08C69] bg-clip-text text-transparent">Sajian Istimewa Setiap Momen</span>
+                </h2>
+                <p class="text-xs sm:text-base text-stone-200/90 font-light max-w-lg mx-auto leading-relaxed">
+                    Di sini, makanan bukan sekadar hidangan – tapi bagian dari cerita indah Anda. Temukan menu favorit dan biarkan kami merayakan hari spesial Anda dengan rasa tak terlupakan.
+                </p>
+                <div class="pt-4 flex flex-col sm:flex-row justify-center items-center gap-4">
+                    <a href="#menu" class="w-full sm:w-auto inline-flex items-center justify-center space-x-2 bg-[#B08C69] hover:bg-[#947251] text-white font-semibold text-xs px-6 py-3.5 rounded-xl shadow-lg hover:shadow-[#B08C69]/30 transition-all duration-300 transform hover:-translate-y-0.5">
+                        <span>Lihat Paket Menu</span>
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </a>
+                    <a href="#contact-section" class="w-full sm:w-auto inline-flex items-center justify-center space-x-2 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white font-semibold text-xs px-6 py-3.5 rounded-xl border border-white/20 transition-all duration-300">
+                        <i class="fa-solid fa-envelope text-[10px]"></i>
+                        <span>Hubungi Kontak</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="menu" class="space-y-10 scroll-mt-24">
+            <div class="text-center space-y-2">
+                <div class="inline-block text-[10px] font-bold tracking-widest text-[#B08C69] uppercase bg-[#B08C69]/10 px-3 py-1 rounded-full">Sajian Terbaik</div>
+                <h2 class="font-serif text-3xl font-bold text-[#3E2723]">Pilihan Paket Menu</h2>
+                <div class="w-12 h-[3px] bg-[#B08C69] mx-auto rounded-full"></div>
+                <p class="text-xs sm:text-sm text-[#3E2723]/70 max-w-md mx-auto">Diracik higienis menggunakan bahan berkualitas tinggi untuk memanjakan lidah para tamu.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="menu-container">
+            </div>
+        </section>
+
+        <section id="galery" class="space-y-10 scroll-mt-24">
+            <div class="text-center space-y-2">
+                <div class="inline-block text-[10px] font-bold tracking-widest text-[#B08C69] uppercase bg-[#B08C69]/10 px-3 py-1 rounded-full">Dokumentasi</div>
+                <h2 class="font-serif text-3xl font-bold text-[#3E2723]">Galeri Hidangan Kami</h2>
+                <div class="w-12 h-[3px] bg-[#B08C69] mx-auto rounded-full"></div>
+                <p class="text-[11px] text-stone-500 italic">Klik gambar hidangan untuk info detail menu serta pemesanan praktis.</p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4" id="gallery-container">
+            </div>
+        </section>
+
+        <section id="contact-section" class="scroll-mt-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                
+                <div class="lg:col-span-7 bg-white text-[#3E2723] rounded-3xl p-6 sm:p-10 shadow-xl border border-[#E8DFD8] flex flex-col justify-between space-y-8 relative overflow-hidden group">
+                    <div class="absolute -right-24 -bottom-24 w-48 h-48 bg-[#F5EFE6] rounded-full blur-2xl group-hover:scale-110 transition-transform duration-700 pointer-events-none z-0"></div>
+                    
+                    <div class="space-y-2 relative z-20">
+                        <span class="text-[10px] font-bold tracking-widest text-[#B08C69] uppercase block">INFORMASI OFISIAL</span>
+                        <h3 class="font-serif text-3xl font-bold text-[#3E2723]">Hubungi Kami</h3>
+                        <div class="w-12 h-0.5 bg-[#B08C69]"></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 my-2 relative z-20">
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-9 h-9 rounded-xl bg-[#F5EFE6] flex items-center justify-center text-[#B08C69] shrink-0 text-sm"><i class="fa-solid fa-map-location-dot"></i></div>
+                            <div class="text-xs space-y-1">
+                                <span class="block font-bold text-[#B08C69] uppercase tracking-wider text-[9px]">Alamat Workshop</span>
+                                <p class="text-stone-600 leading-relaxed">Kab. Ende, Kec. Ndori, Nusa Tenggara Timur (NTT)</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-9 h-9 rounded-xl bg-[#F5EFE6] flex items-center justify-center text-[#B08C69] shrink-0 text-sm"><i class="fa-solid fa-phone-volume"></i></div>
+                            <div class="text-xs space-y-1">
+                                <span class="block font-bold text-[#B08C69] uppercase tracking-wider text-[9px]">Nomor Telepon</span>
+                                <p class="text-stone-700 font-medium text-sm">0813 5388 4657</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#F5EFE6]/60 border border-[#E8DFD8] rounded-2xl p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 group/email cursor-pointer transition-all hover:bg-[#F5EFE6] relative z-20" id="copy-email-btn">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-9 h-9 rounded-xl bg-[#B08C69] flex items-center justify-center text-white text-sm shrink-0"><i class="fa-regular fa-envelope"></i></div>
+                            <div class="text-xs space-y-0.5">
+                                <span class="block font-bold text-[#B08C69] uppercase tracking-wider text-[9px]">Surel Resmi Kami</span>
+                                <p class="text-[#3E2723] font-medium text-sm tracking-wide" id="email-text">tiarafazriah08@gmail.com</p>
+                            </div>
+                        </div>
+                        <span class="text-[11px] font-semibold text-[#B08C69] bg-white border border-[#E8DFD8] px-3 py-1.5 rounded-lg flex items-center gap-1.5 self-end sm:self-auto transition-colors group-hover/email:bg-[#B08C69] group-hover/email:text-white" id="copy-hint">
+                            <i class="fa-regular fa-copy text-[10px]"></i> Salin Email
+                        </span>
+                    </div>
+
+                    <div class="pt-4 border-t border-stone-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 relative z-20">
+                        <p class="text-[11px] text-stone-500 max-w-xs">Pemesanan prasmanan, nasi kotak, atau acara khusus disarankan H-3 sebelum acara.</p>
+                        <button onclick="pesanViaWA('Umum')" class="w-full sm:w-auto bg-[#3E2723] hover:bg-[#5C4033] text-white font-bold text-xs px-5 py-3 rounded-xl shadow-lg transition-all cursor-pointer flex items-center justify-center gap-2 shrink-0">
+                            <i class="fa-brands fa-whatsapp text-sm"></i> Chat Sekarang
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-[#E8DFD8] flex flex-col justify-between space-y-6">
+                    <div class="space-y-2">
+                        <span class="text-[10px] font-bold tracking-widest text-[#B08C69] uppercase block">FOUNDER & OWNER</span>
+                        <h3 class="font-serif text-2xl font-bold text-[#3E2723]">Pemilik Catering</h3>
+                        <div class="w-8 h-0.5 bg-[#B08C69]"></div>
+                    </div>
+
+                    <div class="flex flex-col items-center text-center space-y-4 py-4 bg-[#F5EFE6]/40 rounded-2xl border border-[#E8DFD8]/60">
+                        <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-[#B08C69] shadow-md bg-stone-200">
+                            <img src="own.jpg" alt="Rosni Tanggela" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/150x150?text=Rosni+T'">
+                        </div>
+                        <div class="space-y-1">
+                            <h4 class="font-bold text-[#3E2723] text-base">Rosni Tanggela</h4>
+                            <p class="text-stone-500 text-xs italic">“Hubungi kami kapan saja untuk konsultasi hidangan terbaik Anda”</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <p class="text-xs text-[#3E2723]/80 leading-relaxed text-justify">
+                            Kami berkomitmen memberikan pelayanan prima serta kualitas masakan yang bersih, lezat, dan higienis untuk menyempurnakan hari bahagia Anda.
+                        </p>
+                    </div>
+
+                    <button onclick="pesanViaWA('Consultation')" class="w-full bg-[#B08C69] hover:bg-[#947251] text-white font-bold text-xs py-3.5 rounded-xl shadow-md transition-all cursor-pointer flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-comments text-sm"></i> Konsultasi Bersama Pemilik
+                    </button>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-white text-[#3E2723]/80 py-6 text-center space-y-2 mt-auto text-xs border-t border-[#E8DFD8]">
+        <div class="flex justify-center space-x-6 font-semibold tracking-wide text-[11px] uppercase opacity-90">
+            <a href="#home" class="hover:text-[#B08C69] transition-colors">Beranda</a>
+            <span>•</span>
+            <a href="#menu" class="hover:text-[#B08C69] transition-colors">Menu</a>
+            <span>•</span>
+            <a href="#galery" class="hover:text-[#B08C69] transition-colors">Galeri</a>
+            <span>•</span>
+            <a href="#contact-section" class="hover:text-[#B08C69] transition-colors">Kontak</a>
+        </div>
+        <p class="font-bold text-[#3E2723]/40 text-[11px]">&copy; 2026 Okita Catering. Semua Hak Cipta Dilindungi.</p>
+    </footer>
+
+    <div id="gallery-modal" class="fixed inset-0 z-50 invisible opacity-0 transition-all duration-300 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-white/20 transform scale-90 transition-transform duration-300 relative flex flex-col" id="modal-content">
+            <button onclick="closeGalleryModal()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black/80 transition-colors cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            
+            <div class="w-full bg-stone-100 aspect-video sm:aspect-square max-h-[320px] overflow-hidden relative">
+                <img id="modal-img" src="" alt="" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-linear-to-b from-transparent to-black/60"></div>
+                <h3 id="modal-title" class="font-serif font-bold text-white text-xl sm:text-2xl absolute bottom-4 left-5 drop-shadow-md">Nama Hidangan</h3>
+            </div>
+
+            <div class="p-6 space-y-5 bg-white">
+                <div class="space-y-2">
+                    <span class="text-[10px] font-bold text-[#B08C69] tracking-widest uppercase block">Deskripsi Rasa & Keunggulan</span>
+                    <p id="modal-desc" class="text-xs sm:text-sm text-stone-600 leading-relaxed text-justify">
+                        Detail deskripsi masakan...
+                    </p>
+                </div>
+
+                <div class="pt-3 border-t border-stone-100 flex flex-col sm:flex-row gap-3 items-center justify-between">
+                    <div class="flex items-center gap-2 text-stone-500 text-xs">
+                        <i class="fa-solid fa-circle-check text-emerald-600"></i>
+                        <span>Bisa Dipesan untuk Acara Anda</span>
+                    </div>
+                    <button id="modal-wa-btn" class="w-full sm:w-auto bg-[#B08C69] hover:bg-[#947251] text-white font-bold text-xs px-5 py-3 rounded-xl shadow-md transition-all cursor-pointer flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-sm"></i> Hubungi WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-stone-900 text-white px-4 py-2.5 rounded-xl text-xs font-medium shadow-xl flex items-center gap-2">
+        <i class="fa-solid fa-circle-info text-[#B08C69]"></i> <span id="toast-text">Pesan info</span>
+    </div>
+
+    <script>
+        const header = document.getElementById('main-header');
+        const menuToggle = document.getElementById('menu-toggle');
+        const menuIcon = document.getElementById('menu-icon');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        // Data Menu Makan
+        const menus = [
+            {title: "Paket 1", price: "30.000", items: ["Nasi Kuning", "Ayam Goreng", "Tahu tempe goreng", "Kerupuk", "Sambal pedas"]},
+            {title: "Paket 2", price: "20.000", items: ["Nasi Kuning", "Telur Balado", "Tahu tempe goreng", "Kerupuk", "Sambal bawang"]},
+            {title: "Paket 3", price: "25.000", items: ["Nasi Putih", "Ikan Bakar", "Tahu tempe goreng", "Kerupuk", "Sambal Kecap"]},
+            {title: "Paket 4", price: "15.000", items: ["Nasi Kuning", "Telur Dadar", "Tahu tempe goreng", "Kerupuk", "Sambal Terasi"]},
+            {title: "Paket 5", price: "30.000", items: ["Nasi Putih", "Ayam Bumbu", "Tahu tempe goreng", "Kerupuk", "Sambal bawang"]},
+            {title: "Paket 6", price: "17.000", items: ["Nasi Goreng", "Telur dadar", "Sosis Goreng", "Kerupuk", "Sambal pedas"]},
+            {title: "Paket 7", price: "10.000", items: ["Nasi Kuning", "Terung Balado", "Tahu tempe goreng", "Kerupuk", "Sambal pedas"]},
+            {title: "Paket 8", price: "35.000", items: ["Nasi Putih", "Ayam Bakar", "Tahu tempe goreng", "Kerupuk", "Sambal Kecap"]}
+        ];
+
+        // Data Galeri Lengkap Beserta Deskripsi Kustom Spesifik Sesuai Nama Makanan
+        const gallery = [
+            {img: "ikan.jpg", title: "Ikan Bakar", desc: "Ikan segar pilihan yang dibakar sempurna dengan olesan bumbu rempah tradisional manis gurih meresap. Disajikan harum dan pas disandingkan bersama sambal kecap segar."}, 
+            {img: "ikan b.jpg", title: "Ikan Balado", desc: "Potongan ikan segar goreng yang dibalut siraman sambal balado merah pedas manis buatan rumahan. Tekstur ikan tetap lembut di dalam dengan rasa bumbu meresap masif."},
+            {img: "ikan kris.jpg", title: "Ikan Krispi", desc: "Fillet ikan segar berbalut tepung bumbu rahasia yang digoreng garing keemasan. Sangat renyah di luar, empuk gurih di dalam, disukai oleh segala usia."}, 
+            {img: "ayamgoreng.jpg", title: "Ayam Goreng", desc: "Ayam ungkep bumbu kuning tradisional dengan aroma lengkuas dan sereh yang digoreng pas. Menghasilkan cita rasa gurih autentik khas nusantara yang menggugah selera."},
+            {img: "ak.jpg", title: "Ayam Kecap", desc: "Olahan ayam empuk yang dimasak lambat bersama perpaduan kecap manis kualitas prima, bawang bombay, dan rempah lada, menciptakan kuah kental manis gurih yang memanjakan lidah."}, 
+            {img: "nasi goreng.jpg", title: "Nasi Kuning", desc: "Nasi kuning wangi yang dimasak menggunakan santan kental segar, kunyit asli, dan daun pandan. Pulen, gurih alami, dan menjadi menu andalan dalam setiap syukuran."},
+            {img: "nasgor.jpg", title: "Nasi Goreng", desc: "Nasi goreng spesial koki Okita Catering yang diracik dengan kecap, bumbu halus bawang berkualitas, dan toping pelengkap lengkap. Rasa gurih merata beraroma smoky."}, 
+            {img: "telur.avif", title: "Telur Dadar", desc: "Telur dadar tebal ala rumahan dengan campuran daun bawang segar dan bumbu halus, digoreng mengembang sempurna dengan pinggiran renyah gurih cocok untuk teman nasi harian."},
+            {img: "tlur.avif", title: "Telur Balado", desc: "Telur ayam rebus yang digoreng kilat lalu dimasak dalam lumatan bumbu balado cabe merah segar melimpah. Perpaduan gurih pedas manis yang konsisten nikmat."}, 
+            {img: "terb.jpg", title: "Terung Balado", desc: "Terung ungu pilihan bertekstur lembut pasca digoreng ringan, lalu ditumis bersama sambal balado merah segar. Memberikan rasa manis alami sayur berpadu pedas harum tumisan."},
+            {img: "tahu krispi.jpg", title: "Tahu Krispi", desc: "Tahu lembut kotak berselimut remah tepung krispi bertekstur kriuk tahan lama. Dibumbui pas gurih asin, menjadikannya pilihan camilan atau pendamping lauk utama terfavorit."}, 
+            {img: "pecel.avif", title: "Pecel", desc: "Kombinasi sayuran hijau segar rebus bertekstur renyah alami, disiram dengan saus bumbu kacang kental racikan orisinal beraroma daun jeruk kencur yang khas, manis, pedas, dan gurih."},
+            {img: "ayambak.jpeg", title: "Ayam Bakar", desc: "Daging ayam pilihan berlumur bumbu rempah manis gurih melimpah yang dibakar perlahan hingga mengeluarkan aroma karamelisasi panggangan luar biasa istimewa dan tekstur daging lembut."}, 
+            {img: "to.jpg", title: "Tempe Oseng", desc: "Potongan tempe yang ditumis cepat bersama rajangan cabai hijau, bawang merah, bawang putih, dan kecap manis gurih. Masakan sederhana penuh gizi dengan rasa kaya bumbu."},
+            {img: "mie.jpg", title: "Mie Matahari", desc: "Sajian mie istimewa Okita Catering dengan penataan melingkar cantik menyerupai pancaran matahari. Dilengkapi sayur segar dan siraman bumbu kaldu gurih nan sedap."}, 
+            {img: "tar.jpeg", title: "Kue Tar", desc: "Kue tar dekoratif premium buatan tangan dengan bolu bertekstur lembut halus, berlapis krim premium yang manisnya pas di lidah. Tampilan menawan siap meriahkan pesta ulang tahun Anda."},
+            {img: "kd.jpg", title: "Kue Dadar", desc: "Kue tradisional dadar gulung berkulit hijau pandan asli yang lembut berpori indah, berisi parutan kelapa muda unti yang dimasak gula merah wangi alami yang legit melumer di mulut."}, 
+            {img: "rot.jpg", title: "Roti Goreng", desc: "Roti goreng bertekstur empuk padat dengan permukaan luar berbalut tepung roti renyah. Berisi cokelat manis meleleh atau isian gurih melimpah yang digoreng keemasan bersih."},
+            {img: "dnt.avif", title: "Donat", desc: "Donat kentang super empuk dengan bentuk bulat presisi sempurna. Diberi aneka pilihan taburan melimpah seperti keju gurih atau meises cokelat klasik kesukaan keluarga."}, 
+            {img: "ptu.jpg", title: "Putu Ayu", desc: "Kue basah tradisional kukus berbentuk bunga cantik bertekstur super lembut dengan wangi pandan alami. Berhiaskan parutan kelapa gurih asin di bagian atasnya."},
+            {img: "tb.avif", title: "Terang Bulan", desc: "Martabak manis alias terang bulan tebal berpori sarang semut yang lembut bermentega wangi. Berisikan paduan susu kental manis, meises cokelat, kacang, atau parutan keju melimpah."}, 
+            {img: "lapis.jpg", title: "Kue Lapis", desc: "Kue basah tradisional kenyal bermotif lapis warna-warni presisi yang dibuat dari tepung pilihan dan santan matang. Memiliki rasa manis legit dengan aroma harum yang memikat."},
+            {img: "mangkok.jpg", title: "Kue Mangkok", desc: "Kue tradisional kukus berbahan dasar tapai singkong pilihan yang merekah mekar sempurna di bagian atasnya. Tekstur kue lembut sedikit membal dengan dominasi rasa manis legit."}, 
+            {img: "waji.jpg", title: "Kue Waji", desc: "Kue ketan tradisional wajik bercita rasa manis legit autentik hasil olahan beras ketan pulen berpadu gula merah asli dan gurihnya perasan santan kelapa murni."},
+            {img: "klepon.avif", title: "Klepon", desc: "Kue bulat hijau kenyal bertabur parutan kelapa segar. Memberikan sensasi kejutan ledakan cairan gula aren murni yang lumer seketika di dalam mulut saat dikunyah."}
+        ];
+
+        // Loop Render Menu Card
+        const menuContainer = document.getElementById('menu-container');
+        menus.forEach(menu => {
+            let listItems = menu.items.map(item => `<li class="flex items-center gap-2"><span class="text-[10px] text-[#B08C69]">🍽️</span> ${item}</li>`).join('');
+            menuContainer.innerHTML += `
+                <div class="group bg-white border border-[#E8DFD8] rounded-2xl p-5 flex flex-col justify-between shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                    <div>
+                        <div class="flex justify-between items-center mb-4 border-b border-stone-100 pb-2">
+                            <h3 class="font-serif font-bold text-[#3E2723] text-base group-hover:text-[#B08C69] transition-colors">${menu.title}</h3>
+                            <span class="text-[10px] text-amber-800 bg-amber-50 font-semibold px-2 py-0.5 rounded-md border border-amber-200">Pilihan</span>
+                        </div>
+                        <ul class="space-y-2 text-xs text-[#3E2723]/80 font-light mb-4">
+                            ${listItems}
+                        </ul>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="pt-2 border-t border-dashed border-stone-200 flex justify-between items-end">
+                            <span class="text-[9px] uppercase tracking-wider text-stone-400 font-medium">Harga</span>
+                            <span class="text-base font-bold text-[#B08C69]">Rp. ${menu.price}</span>
+                        </div>
+                        <button onclick="pesanViaWA('${menu.title}')" class="w-full py-2.5 bg-[#3E2723] hover:bg-[#B08C69] text-white hover:text-[#3E2723] text-[11px] font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-xs">
+                            <i class="fa-brands fa-whatsapp"></i> Pesan Paket
+                        </button>
+                    </div>
+                </div>
+            `;
+        });
+
+        // Loop Render Galeri Gambar (Dengan Label Tambahan "Bisa Dipesan")
+        const galleryContainer = document.getElementById('gallery-container');
+        gallery.forEach((item) => {
+            const safeDesc = item.desc.replace(/"/g, '&quot;');
+            galleryContainer.innerHTML += `
+                <div onclick="openGalleryModal('${item.img}', '${item.title}', '${safeDesc}')" class="group bg-white rounded-xl overflow-hidden shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-stone-100 cursor-pointer relative">
+                    
+                    <span class="absolute top-2 left-2 z-10 bg-emerald-600/90 text-white font-bold tracking-wide text-[8px] sm:text-[9px] px-2 py-0.5 rounded-md shadow-xs backdrop-blur-xs flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 bg-emerald-300 rounded-full animate-ping"></span> Bisa Dipesan
+                    </span>
+
+                    <div class="overflow-hidden bg-stone-100 aspect-square shimmer relative">
+                        <img src="${item.img}" alt="${item.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" onerror="this.src='https://placehold.co/300x300?text=Okita+Catering'">
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 flex items-center justify-center transition-colors">
+                            <i class="fa-solid fa-magnifying-glass-plus text-white text-base opacity-0 group-hover:opacity-100 transition-opacity transform scale-75 group-hover:scale-100 duration-300"></i>
+                        </div>
+                    </div>
+                    <div class="p-2.5 text-center bg-white">
+                        <p class="text-xs font-semibold text-[#3E2723] truncate">${item.title}</p>
+                    </div>
+                </div>
+            `;
+        });
+
+        // Fungsi Sistem Pop-up Modal Galeri Keren
+        const galleryModal = document.getElementById('gallery-modal');
+        const modalContent = document.getElementById('modal-content');
+        const modalImg = document.getElementById('modal-img');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDesc = document.getElementById('modal-desc');
+        const modalWaBtn = document.getElementById('modal-wa-btn');
+
+        function openGalleryModal(imgSrc, title, descText) {
+            modalImg.src = imgSrc;
+            modalImg.onerror = function() { this.src = 'https://placehold.co/500x500?text=Okita+Catering'; };
+            modalTitle.innerText = title;
+            modalDesc.innerHTML = descText;
+            
+            modalWaBtn.setAttribute('onclick', `pesanViaWA('Tanya Menu Galeri - ${title}')`);
+
+            galleryModal.classList.remove('invisible', 'opacity-0');
+            modalContent.classList.remove('scale-90');
+            modalContent.classList.add('scale-100');
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        function closeGalleryModal() {
+            galleryModal.classList.add('opacity-0');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-90');
+            setTimeout(() => {
+                galleryModal.classList.add('invisible');
+                document.body.style.overflow = ''; 
+            }, 300);
+        }
+
+        galleryModal.addEventListener('click', (e) => {
+            if(e.target === galleryModal) closeGalleryModal();
+        });
+
+        // Scroll Transparent Header Effect
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 40) {
+                header.classList.remove('py-4', 'bg-transparent');
+                header.classList.add('py-2.5', 'bg-[#F5EFE6]/80', 'backdrop-blur-xl', 'border-b', 'border-[#B08C69]/10', 'shadow-md');
+            } else {
+                header.classList.remove('py-2.5', 'bg-[#F5EFE6]/80', 'backdrop-blur-xl', 'border-b', 'border-[#B08C69]/10', 'shadow-md');
+                header.classList.add('py-4', 'bg-transparent');
+            }
+        });
+
+        // Mobile Menu Toggling
+        menuToggle.addEventListener('click', () => {
+            if (mobileMenu.style.maxHeight === '0px' || !mobileMenu.style.maxHeight) {
+                mobileMenu.style.maxHeight = '240px';
+                menuIcon.classList.replace('fa-bars', 'fa-xmark');
+                menuIcon.style.transform = 'rotate(90deg)';
+            } else {
+                closeMobileMenu();
+            }
+        });
+
+        function closeMobileMenu() {
+            mobileMenu.style.maxHeight = '0px';
+            menuIcon.classList.replace('fa-xmark', 'fa-bars');
+            menuIcon.style.transform = 'rotate(0deg)';
+        }
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+        // Toast Notification System
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').innerText = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Salin Email Instan
+        const copyEmailBtn = document.getElementById('copy-email-btn');
+        if(copyEmailBtn) {
+            copyEmailBtn.addEventListener('click', () => {
+                navigator.clipboard.writeText('tiarafazriah08@gmail.com');
+                const hint = document.getElementById('copy-hint');
+                const originalHtml = hint.innerHTML;
+                
+                hint.innerHTML = `<i class="fa-solid fa-check text-emerald-500"></i> Berhasil Disalin!`;
+                showToast("Alamat email disalin ke clipboard!");
+                
+                setTimeout(() => {
+                    hint.innerHTML = originalHtml;
+                }, 2000);
+            });
+        }
+
+        // Fungsi Global untuk Mengalihkan ke WhatsApp
+        function pesanViaWA(subjekAcara) {
+            const nomorWA = "6281353884657"; 
+            let textWA = `Halo Okita Catering, saya ingin bertanya dan memesan layanan catering Anda.\n\n*Kategori/Paket:* ${subjekAcara}`;
+            if(subjekAcara === 'Consultation') {
+                textWA = `Halo Ibu Rosni Tanggela, saya ingin berkonsultasi mengenai menu hidangan untuk acara saya di Okita Catering.`;
+            } else if(subjekAcara.startsWith('Tanya Menu Galeri -')) {
+                textWA = `Halo Okita Catering, saya tertarik dengan salah satu pilihan menu di galeri Anda:\n\n*Menu:* ${subjekAcara.replace('Tanya Menu Galeri - ', '')}\n\nApakah menu ini bisa dipesan atau dimasukkan ke dalam paket acara saya? Mohon informasinya.`;
+            }
+            window.open(`https://api.whatsapp.com/send?phone=${nomorWA}&text=${encodeURIComponent(textWA)}`, '_blank');
+        }
+
+        // Dynamic Line Under Nav Links
+        document.addEventListener('DOMContentLoaded', () => {
+            const style = document.createElement('style');
+            style.innerHTML = `
+                .nav-link::after {
+                    content: ''; position: absolute; width: 100%; transform: scaleX(0); height: 2px;
+                    bottom: -2px; left: 0; background-color: #B08C69; transform-origin: bottom right;
+                    transition: transform 0.3s ease-out;
+                }
+                .nav-link:hover::after {
+                    transform: scaleX(1); transform-origin: bottom left;
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>
